@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deposit Calculator · Personal Finance Tracker</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="/">Calculator</a>
+      <a href="/about">About</a>
+    </nav>
+
+    <div class="card">
+      <h1>Deposit Calculator</h1>
+      <p>Variant 4 — Personal Finance Tracker</p>
+
+      <form action="/calculate" method="POST">
+        <label for="initialAmount">Initial Amount (KZT)</label>
+        <input id="initialAmount" name="initialAmount" type="number" min="0" max="1000000000" step="any" value="100000" required />
+
+        <label for="monthlyTopUp">Monthly Top-Up (KZT)</label>
+        <input id="monthlyTopUp" name="monthlyTopUp" type="number" min="0" max="100000000" step="any" value="10000" required />
+
+        <label for="annualRate">Annual Rate (%)</label>
+        <input id="annualRate" name="annualRate" type="number" min="0" max="100" step="any" value="12" required />
+
+        <label for="months">Term (Months)</label>
+        <input id="months" name="months" type="number" min="1" max="360" step="1" value="12" required />
+
+        <label for="capitalization">Capitalization</label>
+        <select id="capitalization" name="capitalization" required>
+          <option value="monthly">Monthly capitalization (Compound)</option>
+          <option value="none">No capitalization (Simple)</option>
+        </select>
+
+        <button type="submit">Calculate Deposit</button>
+      </form>
+    </div>
+
+    <footer>
+      Askar Aziz · Student ID: 250208 · Variant 4
+    </footer>
+  </div>
+</body>
+</html>
