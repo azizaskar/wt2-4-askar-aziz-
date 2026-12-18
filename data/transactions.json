@@ -1,0 +1,112 @@
+[
+  {
+    "id": "a1b2c3d4-0001-4000-8000-000000000001",
+    "amount": 350000,
+    "type": "income",
+    "category": "salary",
+    "date": "2026-12-01",
+    "currency": "KZT",
+    "note": "Monthly salary — Askar Aziz (ID: 250208)",
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0002-4000-8000-000000000002",
+    "amount": 4500.5,
+    "type": "expense",
+    "category": "food",
+    "date": "2026-12-02",
+    "currency": "KZT",
+    "note": "Magnum groceries and snacks",
+    "createdAt": "2026-12-02T14:20:00.000Z",
+    "updatedAt": "2026-12-02T14:20:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0003-4000-8000-000000000003",
+    "amount": 1800,
+    "type": "expense",
+    "category": "transport",
+    "date": "2026-12-03",
+    "currency": "KZT",
+    "note": "Yandex Go ride to Astana IT University",
+    "createdAt": "2026-12-03T08:15:00.000Z",
+    "updatedAt": "2026-12-03T08:15:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0004-4000-8000-000000000004",
+    "amount": 15000,
+    "type": "expense",
+    "category": "health",
+    "date": "2026-12-04",
+    "currency": "KZT",
+    "note": "Gym monthly membership renewal",
+    "createdAt": "2026-12-04T18:00:00.000Z",
+    "updatedAt": "2026-12-04T18:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0005-4000-8000-000000000005",
+    "amount": 120,
+    "type": "income",
+    "category": "freelance",
+    "date": "2026-12-05",
+    "currency": "USD",
+    "note": "Landing page bug fix for client",
+    "createdAt": "2026-12-05T16:40:00.000Z",
+    "updatedAt": "2026-12-05T16:40:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0006-4000-8000-000000000006",
+    "amount": 8500,
+    "type": "expense",
+    "category": "utilities",
+    "date": "2026-12-06",
+    "currency": "KZT",
+    "note": "Home fiber internet and mobile plan",
+    "createdAt": "2026-12-06T11:10:00.000Z",
+    "updatedAt": "2026-12-06T11:10:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0007-4000-8000-000000000007",
+    "amount": 24900,
+    "type": "expense",
+    "category": "shopping",
+    "date": "2026-12-08",
+    "currency": "KZT",
+    "note": "Winter hoodie order on Kaspi Shop",
+    "createdAt": "2026-12-08T19:30:00.000Z",
+    "updatedAt": "2026-12-08T19:30:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0008-4000-8000-000000000008",
+    "amount": 5200,
+    "type": "expense",
+    "category": "entertainment",
+    "date": "2026-12-10",
+    "currency": "KZT",
+    "note": "Cinema tickets and popcorn",
+    "createdAt": "2026-12-10T20:00:00.000Z",
+    "updatedAt": "2026-12-10T20:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0009-4000-8000-000000000009",
+    "amount": 3200,
+    "type": "expense",
+    "category": "food",
+    "date": "2026-12-12",
+    "currency": "KZT",
+    "note": "Coffee and lunch near campus",
+    "createdAt": "2026-12-12T13:05:00.000Z",
+    "updatedAt": "2026-12-12T13:05:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0010-4000-8000-000000000010",
+    "amount": 45000,
+    "type": "income",
+    "category": "freelance",
+    "date": "2026-12-15",
+    "currency": "KZT",
+    "note": "Node.js tutoring session",
+    "createdAt": "2026-12-15T15:00:00.000Z",
+    "updatedAt": "2026-12-15T15:00:00.000Z"
+  }
+]

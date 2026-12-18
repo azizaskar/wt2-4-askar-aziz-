@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+
+<div class="card">
+  <h1>Deposit Calculator</h1>
+  <p>A1 Calculator running inside Express 5.</p>
+
+  <% if (Object.keys(errors).length > 0) { %>
+    <div class="error-box">
+      <strong>Please fix the following errors:</strong>
+      <ul>
+        <% Object.values(errors).forEach((msg) => { %>
+          <li><%= msg %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="/calculator" method="GET">
+    <label for="initialAmount">Initial Amount (KZT)</label>
+    <input id="initialAmount" name="initialAmount" type="number" min="0" max="1000000000" step="any" value="<%= values.initialAmount || '' %>" required />
+
+    <label for="monthlyTopUp">Monthly Top-Up (KZT)</label>
+    <input id="monthlyTopUp" name="monthlyTopUp" type="number" min="0" max="100000000" step="any" value="<%= values.monthlyTopUp || '' %>" required />
+
+    <label for="annualRate">Annual Rate (%)</label>
+    <input id="annualRate" name="annualRate" type="number" min="0" max="100" step="any" value="<%= values.annualRate || '' %>" required />
+
+    <label for="months">Term (Months)</label>
+    <input id="months" name="months" type="number" min="1" max="360" step="1" value="<%= values.months || '' %>" required />
+
+    <label for="capitalization">Capitalization</label>
+    <select id="capitalization" name="capitalization" required>
+      <option value="monthly" <%= values.capitalization === 'monthly' ? 'selected' : '' %>>Monthly capitalization (Compound)</option>
+      <option value="none" <%= values.capitalization === 'none' ? 'selected' : '' %>>No capitalization (Simple)</option>
+    </select>
+
+    <button type="submit">Calculate Deposit</button>
+  </form>
+</div>
+
+<% if (result) { %>
+  <div class="card">
+    <h2>Result</h2>
+    <p><span class="badge <%= result.category === 'compound' ? 'badge-income' : 'badge-simple' %>"><%= result.category %></span></p>
+    <p><strong>Total Contributed:</strong> <%= result.totalContributed.toLocaleString() %> KZT</p>
+    <p><strong>Interest Earned:</strong> <%= result.interestEarned.toLocaleString() %> KZT</p>
+    <p><strong>Final Balance:</strong> <strong><%= result.finalBalance.toLocaleString() %> KZT</strong></p>
+
+    <h3>Month-by-Month Schedule</h3>
+    <table>
+      <thead>
+        <tr><th>Month</th><th>Contributed</th><th>Interest</th><th>Balance</th></tr>
+      </thead>
+      <tbody>
+        <% result.schedule.forEach((row) => { %>
+          <tr>
+            <td><%= row.month %></td>
+            <td><%= row.contributed.toLocaleString() %> KZT</td>
+            <td><%= row.interest.toLocaleString() %> KZT</td>
+            <td><strong><%= row.balance.toLocaleString() %> KZT</strong></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>
