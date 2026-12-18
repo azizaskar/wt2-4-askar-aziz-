@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<div class="card">
+  <h1><%= isEdit ? 'Edit Transaction' : 'New Transaction' %></h1>
+
+  <% if (Object.keys(errors).length > 0) { %>
+    <div class="error-box">
+      <strong>Please fix the following errors:</strong>
+      <ul>
+        <% Object.values(errors).forEach((msg) => { %>
+          <li><%= msg %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="<%= action %>" method="POST">
+    <label for="amount">Amount (> 0, up to 2 decimals)</label>
+    <input id="amount" name="amount" type="number" min="0.01" max="1000000000" step="0.01" value="<%= values.amount ?? '' %>" required />
+
+    <label for="type">Type</label>
+    <select id="type" name="type" required>
+      <option value="expense" <%= values.type === 'expense' ? 'selected' : '' %>>Expense</option>
+      <option value="income" <%= values.type === 'income' ? 'selected' : '' %>>Income</option>
+    </select>
+
+    <label for="category">Category</label>
+    <select id="category" name="category" required>
+      <% categories.forEach((cat) => { %>
+        <option value="<%= cat %>" <%= values.category === cat ? 'selected' : '' %>><%= cat %></option>
+      <% }) %>
+    </select>
+
+    <label for="date">Date (not in the future)</label>
+    <input id="date" name="date" type="date" value="<%= values.date || '' %>" required />
+
+    <label for="currency">Currency (3-letter ISO code, e.g. KZT, USD)</label>
+    <input id="currency" name="currency" type="text" maxlength="3" pattern="[A-Za-z]{3}" value="<%= values.currency || 'KZT' %>" required />
+
+    <label for="note">Note (max 200 characters)</label>
+    <input id="note" name="note" type="text" maxlength="200" value="<%= values.note || '' %>" placeholder="Optional description" />
+
+    <div class="actions-row" style="margin-top:16px;">
+      <button type="submit" style="width:auto;margin-top:0;"><%= isEdit ? 'Save Changes' : 'Create Transaction' %></button>
+      <a class="btn-link btn-secondary" href="/transactions">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>
