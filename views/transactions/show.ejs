@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<div class="card">
+  <% if (flash) { %>
+    <div class="flash-box"><%= flash %></div>
+  <% } %>
+
+  <div class="header-flex">
+    <h1>Transaction Details</h1>
+    <span class="badge <%= item.type === 'income' ? 'badge-income' : 'badge-expense' %>"><%= item.type %></span>
+  </div>
+
+  <p><strong>Amount:</strong>
+    <span class="<%= item.type === 'income' ? 'amt-plus' : 'amt-minus' %>" style="font-size:20px;">
+      <%= item.type === 'income' ? '+' : '-' %><%= item.amount.toLocaleString() %> <%= item.currency %>
+    </span>
+  </p>
+  <p><strong>Category:</strong> <%= item.category %></p>
+  <p><strong>Date:</strong> <%= item.date %></p>
+  <p><strong>Note:</strong> <%= item.note || '—' %></p>
+  <p class="muted"><strong>ID:</strong> <code><%= item.id %></code></p>
+  <p class="muted"><strong>Created:</strong> <%= item.createdAt %> · <strong>Updated:</strong> <%= item.updatedAt %></p>
+
+  <div class="actions-row" style="margin-top:18px;">
+    <a class="btn-link" href="/transactions/<%= item.id %>/edit">Edit</a>
+    <form action="/transactions/<%= item.id %>/delete" method="POST" onsubmit="return confirm('Delete this transaction?');" style="display:inline;">
+      <button type="submit" class="btn-danger" style="width:auto;margin-top:0;">Delete</button>
+    </form>
+    <a class="btn-link btn-secondary" href="/transactions">← Back to List</a>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

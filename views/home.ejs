@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+<div class="card">
+  <h1>Personal Finance Tracker</h1>
+  <p>Variant 4 — Built with Express 5, MVC architecture, and EJS server-side rendering.</p>
+  <p>Track your daily income and expenses, filter and sort your transaction history, or plan savings with the deposit calculator.</p>
+  <div class="actions-row">
+    <a class="btn-link" href="/transactions">View Transactions</a>
+    <a class="btn-link btn-secondary" href="/transactions/new">Add Transaction</a>
+    <a class="btn-link btn-secondary" href="/calculator">Deposit Calculator</a>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Read-Only JSON API Endpoints</h3>
+  <ul>
+    <li><a href="/api/transactions"><code>GET /api/transactions</code></a> — JSON list (supports <code>?q=</code>, <code>?type=</code>, <code>?category=</code>, <code>?sort=</code>, <code>?order=</code>)</li>
+    <li><code>GET /api/transactions/:id</code> — Single transaction JSON</li>
+    <li><a href="/api/calculate?initialAmount=100000&monthlyTopUp=10000&annualRate=12&months=12&capitalization=monthly"><code>GET /api/calculate</code></a> — Deposit calculator JSON</li>
+  </ul>
+</div>
+
+<%- include('partials/footer') %>
