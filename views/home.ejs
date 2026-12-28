@@ -2,8 +2,8 @@
 
 <div class="card">
   <h1>Personal Finance Tracker</h1>
-  <p>Variant 4 — Built with Express 5, MVC architecture, and EJS server-side rendering.</p>
-  <p>Track your daily income and expenses, filter and sort your transaction history, or plan savings with the deposit calculator.</p>
+  <p>Variant 4 — Express 5 MVC, PostgreSQL relational storage, SQL transactions, and ExchangeRate-API integration.</p>
+  <p>Track accounts and daily income/expenses, inspect spending-by-category reports, convert currencies live, or plan savings with the deposit calculator.</p>
   <div class="actions-row">
     <a class="btn-link" href="/transactions">View Transactions</a>
     <a class="btn-link btn-secondary" href="/transactions/new">Add Transaction</a>
@@ -12,10 +12,13 @@
 </div>
 
 <div class="card">
-  <h3>Read-Only JSON API Endpoints</h3>
+  <h3>JSON REST API Endpoints</h3>
   <ul>
-    <li><a href="/api/transactions"><code>GET /api/transactions</code></a> — JSON list (supports <code>?q=</code>, <code>?type=</code>, <code>?category=</code>, <code>?sort=</code>, <code>?order=</code>)</li>
-    <li><code>GET /api/transactions/:id</code> — Single transaction JSON</li>
+    <li><a href="/api/transactions"><code>GET /api/transactions</code></a> — Paginated list (<code>?q=</code>, <code>?type=</code>, <code>?category=</code>, <code>?sort=</code>, <code>?order=</code>, <code>?page=</code>, <code>?limit=</code>)</li>
+    <li><code>POST /api/transactions</code>, <code>GET / PUT / DELETE /api/transactions/:id</code> (supports <code>?include=external</code>)</li>
+    <li><a href="/api/accounts"><code>GET /api/accounts</code></a> — Accounts CRUD &amp; nested <code>/api/accounts/:id/transactions</code></li>
+    <li><a href="/api/reports/spending-by-category"><code>GET /api/reports/spending-by-category</code></a> — Aggregate spending report (optional <code>?from=YYYY-MM-DD&amp;to=YYYY-MM-DD</code>)</li>
+    <li><a href="/api/external/rates?base=USD&target=KZT&amount=100"><code>GET /api/external/rates</code></a> — Live ExchangeRate-API conversion with 10-minute PostgreSQL cache</li>
     <li><a href="/api/calculate?initialAmount=100000&monthlyTopUp=10000&annualRate=12&months=12&capitalization=monthly"><code>GET /api/calculate</code></a> — Deposit calculator JSON</li>
   </ul>
 </div>

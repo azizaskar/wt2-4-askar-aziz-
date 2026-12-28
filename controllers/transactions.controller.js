@@ -1,4 +1,5 @@
 const service = require('../services/transactions.service');
+const accountsService = require('../services/accounts.service');
 
 const MSG_LABELS = {
   created: 'Transaction created successfully.',
@@ -6,8 +7,9 @@ const MSG_LABELS = {
   deleted: 'Transaction deleted successfully.'
 };
 
+// A2 EJS server-rendered views (preserved & powered by PostgreSQL)
 async function listPage(req, res) {
-  const data = await service.listPaginated(req.query);
+  const data = await service.listPaginated(req.query, { defaultLimit: 6 });
   res.render('transactions/list', {
     title: 'Transactions',
     items: data.items,
@@ -30,13 +32,16 @@ async function listPage(req, res) {
   });
 }
 
-function newForm(req, res) {
+async function newForm(req, res) {
+  const accounts = await accountsService.listAllSimple();
   res.render('transactions/form', {
     title: 'New Transaction',
     action: '/transactions',
     isEdit: false,
     categories: service.CATEGORIES,
+    accounts,
     values: {
+      accountId: accounts[0] ? accounts[0].id : '',
       amount: '',
       type: 'expense',
       category: 'food',
@@ -61,12 +66,14 @@ function showPage(req, res) {
   });
 }
 
-function editForm(req, res) {
+async function editForm(req, res) {
+  const accounts = await accountsService.listAllSimple();
   res.render('transactions/form', {
     title: 'Edit Transaction',
     action: `/transactions/${req.item.id}`,
     isEdit: true,
     categories: service.CATEGORIES,
+    accounts,
     values: req.item,
     errors: {}
   });
@@ -82,14 +89,37 @@ async function remove(req, res) {
   res.redirect(303, '/transactions?msg=deleted');
 }
 
-// JSON endpoints (R6)
+// A3 JSON REST API endpoints (R5 & R7)
 async function listJson(req, res) {
-  const items = await service.listFiltered(req.query);
-  res.json(items);
+  const result = await service.listPaginated(req.query, { defaultLimit: 10 });
+  res.json({
+    data: result.data,
+    meta: result.meta
+  });
 }
 
 function showJson(req, res) {
   res.json(req.item);
+}
+
+async function createJson(req, res) {
+  const created = await service.createTransaction(req.validated);
+  res.status(201).location(`/api/transactions/${created.id}`).json(created);
+}
+
+async function updateJson(req, res) {
+  const updated = await service.updateTransaction(req.item.id, req.validated);
+  res.json(updated);
+}
+
+async function deleteJson(req, res) {
+  await service.deleteTransaction(req.item.id);
+  res.status(204).end();
+}
+
+async function reportJson(req, res) {
+  const report = await service.getSpendingReport(req.query);
+  res.json(report);
 }
 
 module.exports = {
@@ -101,5 +131,9 @@ module.exports = {
   update,
   remove,
   listJson,
-  showJson
+  showJson,
+  createJson,
+  updateJson,
+  deleteJson,
+  reportJson
 };

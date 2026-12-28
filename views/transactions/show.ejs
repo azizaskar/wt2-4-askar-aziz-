@@ -14,7 +14,13 @@
     <span class="<%= item.type === 'income' ? 'amt-plus' : 'amt-minus' %>" style="font-size:20px;">
       <%= item.type === 'income' ? '+' : '-' %><%= item.amount.toLocaleString() %> <%= item.currency %>
     </span>
+    <% if (item.amountKzt !== null && item.amountKzt !== undefined && item.currency !== 'KZT') { %>
+      <span class="muted">(≈ <%= item.amountKzt.toLocaleString() %> KZT)</span>
+    <% } %>
   </p>
+  <% if (item.accountName) { %>
+    <p><strong>Account:</strong> <%= item.accountName %></p>
+  <% } %>
   <p><strong>Category:</strong> <%= item.category %></p>
   <p><strong>Date:</strong> <%= item.date %></p>
   <p><strong>Note:</strong> <%= item.note || '—' %></p>
