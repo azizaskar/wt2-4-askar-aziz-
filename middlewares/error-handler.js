@@ -26,8 +26,9 @@ function mapDatabaseError(err, req) {
       }
       return { status: 409, name: 'ConflictError', message };
     }
+    case '23001':
     case '23503': {
-      if (req.method === 'DELETE') {
+      if (req.method === 'DELETE' || err.code === '23001') {
         return {
           status: 409,
           name: 'ConflictError',

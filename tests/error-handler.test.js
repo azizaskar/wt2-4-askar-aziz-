@@ -33,17 +33,24 @@ describe('errorHandler PostgreSQL SQLSTATE mapping', () => {
     assert.ok(!res.body.message.includes('duplicate key value'));
   });
 
-  it('maps 23503 foreign key violation on DELETE to 409 and on POST to 400', async () => {
-    const err = Object.assign(new Error('update or delete on table violates foreign key'), {
+  it('maps 23503 and 23001 FK/restrict violations on DELETE to 409 and 23503 on POST to 400', async () => {
+    const errFk = Object.assign(new Error('update or delete on table violates foreign key'), {
       code: '23503'
+    });
+    const errRestrict = Object.assign(new Error('update or delete on table violates restrict constraint'), {
+      code: '23001'
     });
 
     const resDelete = makeMockRes();
-    await errorHandler(err, { method: 'DELETE', originalUrl: '/api/accounts/1' }, resDelete, () => {});
+    await errorHandler(errFk, { method: 'DELETE', originalUrl: '/api/accounts/1' }, resDelete, () => {});
     assert.equal(resDelete.statusCode, 409);
 
+    const resRestrict = makeMockRes();
+    await errorHandler(errRestrict, { method: 'DELETE', originalUrl: '/api/accounts/1' }, resRestrict, () => {});
+    assert.equal(resRestrict.statusCode, 409);
+
     const resPost = makeMockRes();
-    await errorHandler(err, { method: 'POST', originalUrl: '/api/transactions' }, resPost, () => {});
+    await errorHandler(errFk, { method: 'POST', originalUrl: '/api/transactions' }, resPost, () => {});
     assert.equal(resPost.statusCode, 400);
   });
 
