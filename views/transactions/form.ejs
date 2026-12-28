@@ -15,6 +15,17 @@
   <% } %>
 
   <form action="<%= action %>" method="POST">
+    <% if (typeof accounts !== 'undefined' && accounts && accounts.length > 0) { %>
+      <label for="accountId">Account</label>
+      <select id="accountId" name="accountId">
+        <% accounts.forEach((acc) => { %>
+          <option value="<%= acc.id %>" <%= values.accountId === acc.id ? 'selected' : '' %>>
+            <%= acc.name %> (<%= acc.balance.toLocaleString() %> <%= acc.currency %>)
+          </option>
+        <% }) %>
+      </select>
+    <% } %>
+
     <label for="amount">Amount (> 0, up to 2 decimals)</label>
     <input id="amount" name="amount" type="number" min="0.01" max="1000000000" step="0.01" value="<%= values.amount ?? '' %>" required />
 
